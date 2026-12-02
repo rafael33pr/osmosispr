@@ -14,7 +14,10 @@ body { margin: 0; background: var(--surface); color: var(--ink); }
 [hidden] { display: none !important; }
 .top { background: var(--navy); color: #fff; border-bottom: 4px solid #35aeb2; }
 .top-inner { max-width: 50rem; margin: auto; min-height: 4.5rem; display: flex; align-items: center; gap: .75rem; padding: .65rem 1rem; }
-.mark { border: 1px solid #6d919f; border-radius: .75rem; display: grid; place-content: center; width: 2.5rem; height: 2.5rem; font-weight: 800; }
+.brand { display: flex; align-items: center; gap: .25rem; color: #fff; font: 900 1.45rem/1.2 Montserrat, system-ui, sans-serif; }
+.brand strong { font-weight: inherit; }
+.brand em { color: #00b4d8; font-style: normal; }
+.top .brand + small { margin-left: 1.8rem; }
 .top small { display: block; color: #c3e1e5; font-size: .875rem; }
 main { max-width: 50rem; margin: auto; padding: 1.65rem 1rem 3rem; }
 .intro { margin-bottom: 1.35rem; }

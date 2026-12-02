@@ -203,8 +203,11 @@ function drawReceipt(data, picture) {
     context.fillRect(0, 0, pageWidth, 70);
     context.fillStyle = teal;
     context.fillRect(0, 70, pageWidth, 4);
-    text("WATER GURU", margin, 19, 20, "#fff", true);
-    text("OsmosisPR.com · Puerto Rico", margin, 44, 10, "#fff");
+    text("💧", margin, 20, 18);
+    const nameX = margin + 24;
+    text("Water", nameX, 18, 21, "#fff", true);
+    text("Guru", nameX + context.measureText("Water").width, 18, 21, "#00b4d8", true);
+    text("OsmosisPR.com · Puerto Rico", margin + 24, 44, 10, "#fff");
     context.textAlign = "right";
     text("COTIZACIÓN DE INSTALACIÓN O SERVICIO", pageWidth - margin, 20, 11.6, "#fff", true, 320);
     text(data.number + "  |  " + visibleDate(data.issued), pageWidth - margin, 43, 9.5, "#fff", false, 278);
