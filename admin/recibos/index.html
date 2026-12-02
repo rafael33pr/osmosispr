@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es-PR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#102f49">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; base-uri 'none'; form-action 'none'">
+  <title>Recibos de instalación · Water Guru</title>
+  <link rel="stylesheet" href="recibos.css">
+  <script src="recibos.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="top-inner"><span class="mark" aria-hidden="true">WG</span><div><strong>Water Guru</strong><small>OsmosisPR.com</small></div></div></header>
+  <main>
+    <div class="intro"><h1>Nuevo recibo de instalación</h1><p>Completa los datos y genera un PDF para enviárselo al cliente.</p></div>
+    <noscript>Activa JavaScript en tu navegador para crear el recibo.</noscript>
+    <form id="receipt" autocomplete="off">
+      <section class="card" aria-labelledby="customer-title">
+        <h2 id="customer-title">Datos del cliente</h2>
+        <div class="fields">
+          <label class="wide">Nombre completo<input name="customer" maxlength="70" required></label>
+          <label>Teléfono<input name="phone" type="tel" inputmode="tel" maxlength="25"></label>
+          <label>Correo electrónico<input name="email" type="email" maxlength="95"></label>
+          <label class="wide">Dirección de instalación<input name="address" maxlength="150"></label>
+          <label>Municipio<input name="town" maxlength="50"></label>
+          <label>Fecha de instalación<input name="installed" type="date" required></label>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="service-title">
+        <h2 id="service-title">Servicio</h2>
+        <div class="fields">
+          <label>Recibo núm.<input name="number" maxlength="28" required></label>
+          <label>Fecha del recibo<input name="issued" type="date" required></label>
+          <label class="wide">Descripción<textarea name="service" rows="2" maxlength="240" required>Servicio de instalación</textarea></label>
+          <label>Presión medida (PSI)<input name="psi" type="number" inputmode="decimal" min="0" max="999" step="0.1"></label>
+          <label>Prueba de funcionamiento<select name="tested"><option value="">Seleccionar</option><option>Sí</option><option>No</option></select></label>
+          <div class="wide photo">
+            <label>Foto del equipo <span class="optional">(opcional)</span><input name="photo" type="file" accept="image/*" aria-describedby="photo-note"></label>
+            <p id="photo-note" class="hint" role="status">Elige una foto desde tu teléfono. Se incluye en el PDF.</p>
+            <div id="photo-preview" hidden><img id="photo-image" alt="Vista previa de la foto del equipo"><button id="remove-photo" class="secondary" type="button">Quitar foto</button></div>
+          </div>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="payment-title">
+        <h2 id="payment-title">Pago</h2>
+        <div class="fields">
+          <label>Costo de instalación ($)<input name="cost" type="number" inputmode="decimal" min="0" max="999999" step="0.01" required></label>
+          <label>IVU, si aplica ($)<input name="tax" type="number" inputmode="decimal" min="0" max="999999" step="0.01" placeholder="0.00"></label>
+          <label>Pagado ($)<input name="paid" type="number" inputmode="decimal" min="0" max="1999998" step="0.01" required></label>
+          <label>Método<select name="method"><option>Efectivo</option><option>ATH Móvil</option><option>Tarjeta</option><option>Transferencia</option><option>Otro</option></select></label>
+          <label class="wide">Referencia del pago <span class="optional">(opcional)</span><input name="reference" maxlength="70"></label>
+        </div>
+        <dl class="totals" aria-live="polite"><div><dt>Total</dt><dd id="total">$0.00</dd></div><div><dt>Balance</dt><dd id="balance">$0.00</dd></div></dl>
+      </section>
+      <details class="card details">
+        <summary>Garantía y nombres para firma</summary>
+        <div class="fields">
+          <label class="wide">Garantía y condiciones<textarea name="warranty" maxlength="650" rows="6">Un (1) año desde la fecha de instalación por defectos de la instalación realizada por Water Guru. No cubre consumibles, desgaste normal, falta de mantenimiento, uso indebido ni modificaciones de terceros. La operación requiere presión y suministro adecuados. Las fallas causadas exclusivamente por presión insuficiente o falta de agua ajenas a la instalación quedan fuera de la cobertura, sujeto a los derechos legales del consumidor.</textarea></label>
+          <label>Nombre para firma del cliente<input name="customerSign" maxlength="60"></label>
+          <label>Nombre para firma del instalador<input name="installerSign" maxlength="60"></label>
+        </div>
+      </details>
+      <div class="generate"><button id="generate" class="primary" type="submit">Generar PDF</button><button id="clear" class="secondary" type="button">Limpiar formulario</button></div>
+      <p class="hint">El sitio no guarda los datos del cliente ni la foto. Guarda o envía el PDF antes de cerrar la página.</p>
+      <p id="form-status" class="notice" role="status"></p>
+    </form>
+    <section id="result" class="card result" hidden aria-labelledby="result-title">
+      <h2 id="result-title" tabindex="-1">Recibo listo</h2>
+      <div class="actions">
+        <button id="share" class="primary" type="button" hidden>Compartir PDF</button>
+        <a id="download" class="secondary" download>Descargar PDF</a>
+        <button id="whatsapp" class="secondary" type="button">WhatsApp</button>
+        <button id="email" class="secondary" type="button">Correo electrónico</button>
+      </div>
+      <p id="share-note" class="hint" role="status"></p>
+      <div id="preview" class="preview" aria-label="Vista previa del recibo"></div>
+    </section>
+  </main>
+</body>
+</html>
