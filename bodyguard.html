@@ -80,10 +80,11 @@ document.getElementById('municipio').addEventListener('input',function(){this.se
 const financeForm = document.getElementById('bodyguardFinance');
 const financeResult = document.getElementById('finance-result');
 const financeDollars = new Intl.NumberFormat('es-PR', { style: 'currency', currency: 'USD' });
-financeForm.addEventListener('input', () => { financeResult.hidden = true; });
-financeForm.addEventListener('submit', event => {
-  event.preventDefault();
-  if (!financeForm.reportValidity()) return;
+function updateFinanceEstimate() {
+  if (!financeForm.checkValidity()) {
+    financeResult.hidden = true;
+    return;
+  }
   const principal = financeForm.elements.principal.valueAsNumber;
   const months = financeForm.elements.months.valueAsNumber;
   const monthlyRate = financeForm.elements.rate.valueAsNumber / 1200;
@@ -95,6 +96,11 @@ financeForm.addEventListener('submit', event => {
   document.getElementById('finance-total').textContent = financeDollars.format(total);
   document.getElementById('finance-interest').textContent = financeDollars.format(Math.max(0, total - principal));
   financeResult.hidden = false;
+}
+financeForm.addEventListener('input', updateFinanceEstimate);
+financeForm.addEventListener('submit', event => {
+  event.preventDefault();
+  updateFinanceEstimate();
 });
 </script>
 </body></html>
