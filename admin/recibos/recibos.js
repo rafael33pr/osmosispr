@@ -35,7 +35,7 @@ function updateTotals() {
   const paid = cents(input("paid").value);
   byId("total").textContent = dollars(total);
   byId("balance").textContent = dollars(total - paid);
-  input("paid").setCustomValidity(paid > total ? "El pago no puede superar el total del recibo." : "");
+  input("paid").setCustomValidity(paid > total ? "El pago no puede superar el total de la cotización." : "");
 }
 
 function invalidate() {
@@ -97,7 +97,7 @@ input("photo").addEventListener("change", async () => {
     photoUrl = URL.createObjectURL(blob);
     byId("photo-image").src = photoUrl;
     byId("photo-preview").hidden = false;
-    byId("photo-note").textContent = "Foto lista para incluir en el recibo.";
+    byId("photo-note").textContent = "Foto lista para incluir en la cotización.";
   } catch (error) {
     if (choice !== photoChoice) return;
     input("photo").value = "";
@@ -126,7 +126,7 @@ form.addEventListener("input", () => {
 });
 
 byId("clear").addEventListener("click", () => {
-  if (!window.confirm("¿Empezar otro recibo? Se borrarán los datos de este formulario.")) return;
+  if (!window.confirm("¿Empezar otra cotización? Se borrarán los datos de este formulario.")) return;
   form.reset();
   resetPhoto();
   for (const name of ["customer", "service", "number"]) input(name).setCustomValidity("");
@@ -192,7 +192,7 @@ function drawReceipt(data, picture) {
     canvas.width = pageWidth * 2;
     canvas.height = pageHeight * 2;
     canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", "Página " + (pages.length + 1) + " del recibo");
+    canvas.setAttribute("aria-label", "Página " + (pages.length + 1) + " de la cotización");
     pages.push(canvas);
     context = canvas.getContext("2d", { alpha: false });
     context.scale(2, 2);
@@ -206,7 +206,7 @@ function drawReceipt(data, picture) {
     text("WATER GURU", margin, 19, 20, "#fff", true);
     text("OsmosisPR.com · Puerto Rico", margin, 44, 10, "#fff");
     context.textAlign = "right";
-    text("RECIBO DE INSTALACIÓN", pageWidth - margin, 20, 14, "#fff", true);
+    text("COTIZACIÓN DE INSTALACIÓN O SERVICIO", pageWidth - margin, 20, 11.6, "#fff", true, 320);
     text(data.number + "  |  " + visibleDate(data.issued), pageWidth - margin, 43, 9.5, "#fff", false, 278);
     context.textAlign = "left";
     y = 92;
@@ -250,15 +250,15 @@ function drawReceipt(data, picture) {
   startPage();
   section("DATOS DEL CLIENTE", [
     [["Nombre", data.customer], ["Teléfono", data.phone]],
-    [["Dirección de instalación", data.address], ["Municipio", data.town]],
-    [["Correo electrónico", data.email], ["Fecha de instalación", visibleDate(data.installed)]],
+    [["Dirección del servicio", data.address], ["Municipio", data.town]],
+    [["Correo electrónico", data.email], ["Fecha del servicio", visibleDate(data.installed)]],
   ]);
   section("SERVICIO", [
     [["Descripción", data.service]],
     [["Presión medida", data.psi ? data.psi + " PSI" : ""], ["Prueba de funcionamiento", data.tested]],
   ]);
   section("PAGO", [
-    [["Instalación", dollars(data.cost)], ["IVU", dollars(data.tax)], ["Total", dollars(data.total)]],
+    [["Servicio", dollars(data.cost)], ["IVU", dollars(data.tax)], ["Total", dollars(data.total)]],
     [["Pagado", dollars(data.paid)], ["Balance", dollars(data.total - data.paid)], ["Método", data.method]],
     ...(data.reference ? [[["Referencia", data.reference]]] : []),
   ]);
@@ -366,7 +366,7 @@ form.addEventListener("submit", async event => {
     const blob = await makePdf(pages);
     if (current !== revision) return;
     const safeNumber = data.number.replace(/[^a-z0-9_-]/gi, "-");
-    file = new File([blob], "Recibo-OsmosisPR-" + safeNumber + ".pdf", { type: "application/pdf" });
+    file = new File([blob], "Cotizacion-OsmosisPR-" + safeNumber + ".pdf", { type: "application/pdf" });
     receipt = data;
     pdfUrl = URL.createObjectURL(file);
     download.href = pdfUrl;
@@ -382,7 +382,7 @@ form.addEventListener("submit", async event => {
     byId("result-title").focus({ preventScroll: true });
     result.scrollIntoView({ block: "start" });
   } catch {
-    if (current === revision) status.textContent = "No se pudo generar el recibo. Intenta de nuevo o quita la foto.";
+    if (current === revision) status.textContent = "No se pudo generar la cotización. Intenta de nuevo o quita la foto.";
   } finally {
     if (!input("photo").files.length || photo) byId("generate").disabled = false;
   }
@@ -398,7 +398,7 @@ shareButton.addEventListener("click", async () => {
 });
 
 function message() {
-  return "Hola, te envío el recibo de instalación " + receipt.number + ". Gracias por confiar en Water Guru.";
+  return "Hola, te envío la cotización de instalación o servicio " + receipt.number + ". Gracias por confiar en Water Guru.";
 }
 
 byId("whatsapp").addEventListener("click", () => {
@@ -414,7 +414,7 @@ byId("email").addEventListener("click", () => {
   if (!receipt) return;
   shareNote.textContent = "Adjunta el PDF descargado al correo antes de enviarlo.";
   location.href = "mailto:" + encodeURIComponent(receipt.email).replace("%40", "@") +
-    "?subject=" + encodeURIComponent("Recibo Water Guru " + receipt.number) +
+    "?subject=" + encodeURIComponent( "Cotización Water Guru " + receipt.number) +
     "&body=" + encodeURIComponent(message());
 });
 
