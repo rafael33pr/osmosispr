@@ -230,6 +230,11 @@ section{padding:80px 20px}
 footer{background:var(--dark);color:rgba(255,255,255,.5);text-align:center;padding:28px 20px;font-size:.82rem}
 footer a{color:var(--cyan)}
 footer strong{color:#fff}
+.footer-admin{margin:12px auto 0;max-width:38rem;padding-inline:min(9vw,42px)}
+.footer-admin summary{display:list-item;width:max-content;max-width:100%;min-height:44px;line-height:44px;margin:auto;padding-inline:12px;color:#fff;cursor:pointer;font-weight:700}
+.footer-admin ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;column-gap:18px}
+.footer-admin a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.footer-admin :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 /* ── WHATSAPP FLOAT ────────────────────────────────────── */
 .wa-btn{position:fixed;bottom:26px;right:26px;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(37,211,102,.5);z-index:9999;transition:all .3s}
 .wa-btn:hover{transform:scale(1.12) translateY(-3px);box-shadow:0 14px 34px rgba(37,211,102,.6)}
@@ -597,6 +602,15 @@ footer strong{color:#fff}
   <p style="margin-top:10px;font-size:.78rem">
     🆕 ¿Buscas un sistema sin tanque? Conoce el <a href="https://www.osmosispr.com/wd600.html" style="text-decoration:underline">Frizzlife PD600</a>
   </p>
+  <details id="admin" class="footer-admin">
+    <summary>Admin</summary>
+    <nav aria-label="Enlaces de cotización">
+      <ul>
+        <li><a href="/admin/recibos/">Cotización de instalación o servicio</a></li>
+        <li><a href="/bodyguard.html#cotizar">Solicitud de cotización Bodyguard</a></li>
+      </ul>
+    </nav>
+  </details>
 </footer>
 
 <!-- ═══ WHATSAPP FLOAT ═════════════════════════════════════ -->
