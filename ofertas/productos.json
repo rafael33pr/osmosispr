@@ -1,0 +1,32 @@
+[
+  {
+    "id": "wiomxo",
+    "categoria": "Toda la casa",
+    "nombre": "WIOMXO · 3 etapas",
+    "descripcion": "Filtra el agua desde la entrada de tu hogar para que pase por el mismo sistema antes de llegar a la cocina, los baños y la lavandería. Incluye soporte de acero inoxidable y manómetros para revisar la presión.",
+    "consejo": "Verifica el espacio disponible y el diámetro de la tubería de entrada.",
+    "comprar": "https://www.amazon.com/dp/B0F5HDPZF7?tag=osmosispr-20",
+    "imagenes": [
+      "https://m.media-amazon.com/images/I/41C1oA0tptL.jpg",
+      "https://m.media-amazon.com/images/I/51Keq2H3ONL.jpg",
+      "https://m.media-amazon.com/images/I/51A-206pN+L.jpg"
+    ],
+    "desde": "",
+    "hasta": ""
+  },
+  {
+    "id": "nu-aqua",
+    "categoria": "Cocina",
+    "nombre": "NU Aqua · Filtro de mostrador",
+    "descripcion": "Una opción compacta para filtrar el agua que usas para beber y cocinar. Se coloca junto al fregadero y se conecta a una llave compatible. Su filtro de carbón ayuda a reducir el sabor y el olor a cloro.",
+    "consejo": "Comprueba que el adaptador sea compatible con la llave de tu fregadero.",
+    "comprar": "https://www.amazon.com/dp/B07HFHHVL6?tag=osmosispr-20",
+    "imagenes": [
+      "https://m.media-amazon.com/images/I/31hrNfwVe1L.jpg",
+      "https://m.media-amazon.com/images/I/419Iaic6GdL.jpg",
+      "https://m.media-amazon.com/images/I/41dnK0tQBCL.jpg"
+    ],
+    "desde": "",
+    "hasta": ""
+  }
+]
