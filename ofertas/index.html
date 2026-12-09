@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es-PR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ofertas de la semana | Water Guru Puerto Rico</title>
+<meta name="description" content="Explora filtros de agua para tu cocina y para toda la casa. Compara equipos, consulta a Rafael por WhatsApp y compra en Amazon.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZC7WBSM2EH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ZC7WBSM2EH');
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f6fa;color:#102c49;font:17px/1.55 system-ui,sans-serif}nav,main,footer{width:min(1060px,92%);margin:auto}header{background:#102c49;color:white}nav{display:flex;align-items:center;gap:20px;padding:17px 0;font-size:15px;font-weight:700}a{color:inherit}nav a,.cta{text-decoration:none}nav a:first-child{margin-right:auto;font-size:21px}nav span,nav [aria-current]{color:#70e2ef}h1,h2{line-height:1.1;letter-spacing:-.04em;margin:10px 0 16px}h1{font-size:clamp(35px,5vw,56px)}h2{font-size:clamp(28px,3.6vw,39px)}main{padding:38px 0 8px}.label{color:#006978;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.12em}article{background:white;border:1px solid #d5e3eb;border-radius:22px;padding:clamp(18px,4vw,44px);display:grid;grid-template-columns:43% 1fr;gap:5%;margin:26px 0;align-items:center;box-shadow:0 7px 24px #12334b09}img{object-fit:contain;display:block;width:100%;aspect-ratio:1}.thumbs{display:flex;justify-content:center;gap:10px;margin-top:14px}button{background:white;cursor:pointer;border:2px solid #dce7ee;padding:4px;border-radius:10px;width:21%;max-width:76px}button[aria-pressed=true]{border-color:#008394}.cta{display:block;text-align:center;font-weight:800;border-radius:12px;padding:13px;margin:10px 0;background:#ffce36;color:#10243b}.wa{background:#08774d;color:white}.cta:hover{filter:brightness(.94)}small,footer{font-size:14px;color:#445d70}footer{padding-bottom:40px}.tip{border-left:3px solid #51bac5;padding-left:13px;font-size:15px}dialog{border:0;border-radius:16px;width:min(92vw,75vh);padding:14px}dialog::backdrop{background:#071f39cc}dialog button{width:auto;padding:9px 16px}summary{cursor:pointer}
+@media(max-width:730px){article{grid-template-columns:1fr;gap:22px}nav{gap:12px;font-size:13px}nav a:first-child{font-size:16px}main{padding-top:23px}.foto{max-height:300px}nav{flex-wrap:wrap}}
+</style></head><body>
+<header><nav aria-label="Principal"><a href="/">💧 Water<span>Guru</span></a><a href="/catalogo/">Catálogo</a><a href="/ofertas/" aria-current="page">Ofertas</a></nav></header>
+<main><div class="label">Water Guru · Puerto Rico</div><h1>Ofertas de la semana</h1>
+<p>Explora nuestra selección de filtros de agua. Toca las fotos para ver los detalles o escríbeme si necesitas ayuda para elegir.</p>
+<small>Venta del equipo sin instalación. Confirma el precio, la disponibilidad y el envío a Puerto Rico en Amazon.</small>
+<section id="lista" aria-live="polite">Cargando ofertas…</section></main>
+<footer>As an Amazon Associate I earn from qualifying purchases. Como afiliado de Amazon, gano por compras que califican. <a href="/">Volver al inicio</a></footer>
+<dialog><form method="dialog"><button>Cerrar ×</button></form><img alt=""></dialog>
+<template><article><div><a class="zoom" aria-label="Ampliar imagen"><img class="foto" alt=""></a><div class="thumbs"></div></div><div><div class="label"></div><h2></h2><p></p><p class="tip"></p><small>Enlace de afiliado. Puedo recibir una comisión por tu compra.</small><a class="cta" target="_blank" rel="sponsored noopener">Ver precio y comprar en Amazon ↗</a><a class="cta wa" target="_blank" rel="noopener">Más información por WhatsApp</a></div></article></template>
+<script>
+const lista=document.querySelector('#lista'),modal=document.querySelector('dialog');
+const fecha=Object.fromEntries(new Intl.DateTimeFormat('en',{timeZone:'America/Puerto_Rico',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts().map(x=>[x.type,x.value]));
+const hoy=[fecha.year,fecha.month,fecha.day].join('-');
+async function cargar(){
+ const res=await fetch('/ofertas/productos.json',{cache:'no-store'});
+ if(!res.ok)throw Error();
+ const datos=await res.json();lista.replaceChildren();
+ for(const o of datos){
+ if((o.desde&&hoy<o.desde)||(o.hasta&&hoy>o.hasta)||!/^https:\/\//.test(o.comprar))continue;
+ const card=document.querySelector('template').content.firstElementChild.cloneNode(true),el=q=>card.querySelector(q);
+ card.id=o.id;el('.label').textContent=o.categoria;el('h2').textContent=o.nombre;el('p').textContent=o.descripcion;el('.tip').textContent=o.consejo||'';
+ el('.cta').href=o.comprar;el('.wa').href='https://wa.me/17879729553?text='+encodeURIComponent('Hola Rafael, vi '+o.nombre+' en las ofertas de Water Guru. ¿Me puedes dar más información? '+location.origin+'/ofertas/#'+o.id);
+ el('.zoom').onclick=e=>{e.preventDefault();modal.querySelector('img').src=el('.foto').src;modal.querySelector('img').alt=el('.foto').alt;modal.showModal()};
+ o.imagenes.forEach((src,i)=>{const btn=document.createElement('button'),img=new Image();img.src=src;img.alt='Ver foto '+(i+1)+' de '+o.nombre;btn.append(img);el('.thumbs').append(btn);btn.setAttribute('aria-pressed','false');
+ btn.onclick=()=>{el('.foto').src=src;el('.foto').alt=o.nombre+' · Foto '+(i+1);el('.zoom').href=src;card.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))};
+ if(!i)btn.click()});lista.append(card)}
+ if(!lista.children.length)lista.innerHTML='<p>Pronto habrá nuevas ofertas. <a href="/catalogo/">Explora el catálogo</a>.</p>';
+ if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+cargar().catch(()=>lista.innerHTML='<p>No pudimos cargar las ofertas. <a href="https://wa.me/17879729553">Consulta por WhatsApp</a>.</p>');
+</script></body></html>
